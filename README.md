@@ -63,7 +63,7 @@
 <img width="360" src="https://api.minio.yyds.pink/kunkunyu/files/2025/02/%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250212142105-pbceif.jpg" />
 
 * QQ群
-<img width="360" src="https://api.minio.yyds.pink/kunkunyu/files/2025/05/qq-708998089-iqowsh.webp" />
+<img width="360" src="https://www.lik.cc/upload/iShot_2025-03-03_16.03.00.png" />
 
 > 卖服务器的广告人，就不要加了。
 

@@ -1,5 +1,10 @@
 {
   "name": "halo-theme-hao",
-  "version": "1.4.7",
+  "version": "1.7.3",
+  "private": true,
+  "scripts": {
+    "check": "node scripts/check-theme.mjs",
+    "build": "node scripts/package-theme.mjs"
+  },
   "dependencies": {}
 }

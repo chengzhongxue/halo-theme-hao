@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: "10"
+      - name: Install dependencies
+        run: pnpm install
+      - name: Check theme
+        run: pnpm check
+      - name: Build theme package
+        run: pnpm build
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: theme-package
+          path: dist/*.zip
+          retention-days: 7
