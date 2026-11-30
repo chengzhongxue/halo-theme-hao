@@ -38,7 +38,8 @@
                                     </div>
                                     <div class="equipment-item-content-item-info">
                                         <div class="equipment-item-content-item-name"
-                                             th:onclick="rm.rightmenuCopyText([[${equipment.spec.displayName}]]);btf.snackbarShow('已复制装备名称');">
+                                             th:data-name="${equipment.spec.displayName}"
+                                             onclick="rm.rightmenuCopyText(this.dataset.name || '');btf.snackbarShow('已复制装备名称');">
                                             [[${equipment.spec.displayName}]]
                                         </div>
                                         <div class="equipment-item-content-item-specification">[[${equipment.spec.specification}]]

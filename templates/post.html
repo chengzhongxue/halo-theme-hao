@@ -124,7 +124,8 @@
                             <a class="post-meta-editor" sec:authorize="isAuthenticated()" data-flag-title="编辑文章"
                                title="编辑文章"
                                th:if="${contributorLogin.name} == ${post.spec.owner}"
-                               th:attr="onclick='javascript:window.open(\''+ '/console/posts/editor?name='+${post.metadata.name}+'&returnToView=true\''+ ',' +'\'_self'+'\')'">
+                               th:data-url="@{/console/posts/editor(name=${post.metadata.name},returnToView=true)}"
+                               onclick="if(this.dataset.url)window.open(this.dataset.url, '_self')">
                                 <i style="margin-top: 2px;" class="haofont hao-icon-bianji post-meta-icon"></i>
                                 <span>编辑</span>
                             </a>

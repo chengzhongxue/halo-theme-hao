@@ -3,7 +3,8 @@
     <div class="item-headline-steam"><i class="fa-brands fa-steam"></i><span>Steam卡片</span></div>
 
     <div class="card-widget card-steam"
-         th:attr="onclick='javascript:window.open(\''+ ${theme.config.sidebar.steam.steamUrl} +'\')'">
+         th:data-url="${theme.config.sidebar.steam.steamUrl}"
+         onclick="if(this.dataset.url)window.open(this.dataset.url)">
         <div id="flip-wrapper-card">
             <div id="flip-steam">
                 <div class="stimg"
