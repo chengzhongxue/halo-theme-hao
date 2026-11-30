@@ -31,7 +31,8 @@
                         url = ${page == null? '/' : page.status.permalink + '#comment-' + comment.metadata.name},
                         article = ${page == null? '该文章/页面不存在' : page.spec.title}">
                         <div class="comment-card" th:title="${comment.spec.content}"
-                             th:onclick="pjax.loadUrl([[${url}]])">
+                             th:data-url="${url}"
+                             onclick="if(this.dataset.url)pjax.loadUrl(this.dataset.url)">
                             <div class="comment-info">
                                 <img th:with=" img =${#strings.isEmpty(comment.owner.avatar)? theme.config.sidebar.newcomment.providerMirror+'/avatar/'+comment.spec.owner.annotations['email-hash'] :comment.owner.avatar}"
                                      th:alt="${comment.owner.displayName}" th:src="${isLazyload ? '' : img}"

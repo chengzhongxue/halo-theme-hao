@@ -60,7 +60,8 @@
                                         </div>
                                     </div>
                                     <a class="bber-reply" th:if="${theme.config.comments.use != 'commentWidget'}"
-                                       th:onclick="rightMenuCommentText([[${content.html}]]);"
+                                       th:data-content="${content.html}"
+                                       onclick="rightMenuCommentText(this.dataset.content || '');"
                                        data-pjax-state=""> <i class="haofont hao-icon-chat--fill"
                                                               style="font-size: 20px;"></i>
                                     </a>

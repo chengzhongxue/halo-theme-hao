@@ -9,7 +9,8 @@
             <div class="post_cover" th:classappend="${iter.index % 2 == 0 ? 'left_radius' : 'right_radius'}">
                 <a th:href="@{${post.status.permalink}}" th:title="${post.spec.title}">
                     <span class="recent-post-top-text"
-                          th:attr="onclick='pjax.loadUrl(\''+ @{${post.status.permalink}} +'\')'">荐</span>
+                          th:data-url="@{${post.status.permalink}}"
+                          onclick="if(this.dataset.url)pjax.loadUrl(this.dataset.url)">荐</span>
                     <img class="post_bg"
                          th:with=' img = ${#strings.isEmpty(post.spec.cover) ? postRandomImg+post.spec.title : thumbnail.gen(post.spec.cover, "s")}'
                          th:alt="${post.spec.title}" th:src="${isLazyload ? '' : img}"
@@ -29,7 +30,8 @@
                 <div class="post_cover" th:classappend="${iter.index % 2 == 0 ? 'left_radius' : 'right_radius'}">
                     <a th:href="@{${post.status.permalink}}" th:title="${post.spec.title}">
                         <span class="recent-post-top-text"
-                              th:attr="onclick='pjax.loadUrl(\''+ @{${post.status.permalink}} +'\')'">荐</span>
+                              th:data-url="@{${post.status.permalink}}"
+                              onclick="if(this.dataset.url)pjax.loadUrl(this.dataset.url)">荐</span>
                         <img class="post_bg"
                              th:with='img = ${#strings.isEmpty(post.spec.cover) ? postRandomImg+post.spec.title : thumbnail.gen(post.spec.cover, "s")}'
                              th:alt="${post.spec.title}" th:src="${isLazyload ? '' : img}"
@@ -47,7 +49,8 @@
 
     <!-- 今日推荐 -->
     <div class="todayCard" id="todayCard" th:if="${theme.config.top.BannerRight.todayRecommend}"
-         th:attr="onclick='javascript:window.open(\''+ ${theme.config.top.BannerRight.todayRecommendContent.todayRecommendUrl} +'\')'">
+         th:data-url="${theme.config.top.BannerRight.todayRecommendContent.todayRecommendUrl}"
+         onclick="if(this.dataset.url)window.open(this.dataset.url)">
         <div class="todayCard-info">
             <div class="todayCard-tips"
                  th:text="${theme.config.top.BannerRight.todayRecommendContent.todayRecommendxTitle}"></div>
